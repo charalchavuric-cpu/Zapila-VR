@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.sapilla.juego" android:versionCode="3" android:versionName="1.2">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.sapilla.juego" android:versionCode="4" android:versionName="1.3">
   <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34"/>
   <!-- INTERNET solo se usa para servir el juego dentro del mismo aparato -->
   <uses-permission android:name="android.permission.INTERNET"/>
   <uses-feature android:glEsVersion="0x00030000" android:required="true"/>
   <uses-feature android:name="android.hardware.touchscreen" android:required="false"/>
-  <application android:label="@string/app" android:icon="@mipmap/icono" android:allowBackup="true" android:hardwareAccelerated="true" android:theme="@android:style/Theme.Material.NoActionBar">
+  <application android:label="@string/app" android:icon="@mipmap/icono" android:allowBackup="true" android:usesCleartextTraffic="false" android:hardwareAccelerated="true" android:theme="@android:style/Theme.Material.NoActionBar">
     <activity android:name=".Principal" android:exported="true" android:launchMode="singleTask" android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
     </activity>

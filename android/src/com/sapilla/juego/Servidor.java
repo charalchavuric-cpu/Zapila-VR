@@ -51,7 +51,7 @@ final class Servidor {
             if (n != null) try { datos = leer(fuente.abrir(n)); } catch (IOException e) { /* no existe */ }
             OutputStream o = c.getOutputStream();
             String cab = datos == null ? "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\n"
-                : "HTTP/1.1 200 OK\r\nContent-Type: " + Archivos.tipo(n) + "\r\nContent-Length: " + datos.length + "\r\nCache-Control: no-cache\r\n";
+                : "HTTP/1.1 200 OK\r\nContent-Type: " + Archivos.tipo(n) + "\r\nContent-Length: " + datos.length + "\r\nCache-Control: no-cache\r\nX-Content-Type-Options: nosniff\r\nContent-Security-Policy: " + Archivos.CSP + "\r\n";
             o.write((cab + "Connection: close\r\n\r\n").getBytes("US-ASCII"));
             if (datos != null) o.write(datos);
             o.flush();

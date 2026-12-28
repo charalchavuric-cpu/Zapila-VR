@@ -21,6 +21,8 @@ import android.widget.TextView;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.HashMap;
+import java.util.Map;
 
 /** Celular: el juego dentro de la app. Meta Quest: lo abre en el navegador del visor, que sí tiene WebXR. */
 public class Principal extends Activity {
@@ -46,13 +48,20 @@ public class Principal extends Activity {
         s.setDomStorageEnabled(true);
         s.setMediaPlaybackRequiresUserGesture(false);
         s.setAllowFileAccess(false);
+        s.setAllowContentAccess(false);
+        s.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         s.setTextZoom(100);
         web.setWebViewClient(new WebViewClient() {
+            /* no se sale del juego a otras páginas */
+            @Override public boolean shouldOverrideUrlLoading(WebView v, String u) { return !ANFITRION.equals(Uri.parse(u).getHost()); }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
-                if (!ANFITRION.equals(r.getUrl().getHost())) return null;
-                String n = Archivos.nombre(r.getUrl().getPath());
+                String n = ANFITRION.equals(r.getUrl().getHost()) ? Archivos.nombre(r.getUrl().getPath()) : null;
                 try {
-                    if (n != null) return new WebResourceResponse(Archivos.tipo(n), n.endsWith(".woff2") ? null : "utf-8", abrir(n));
+                    if (n != null) {
+                        Map<String, String> h = new HashMap<String, String>();
+                        h.put("Content-Security-Policy", Archivos.CSP);
+                        return new WebResourceResponse(Archivos.tipo(n), n.endsWith(".woff2") ? null : "utf-8", 200, "OK", h, abrir(n));
+                    }
                 } catch (IOException e) { /* no existe */ }
                 return new WebResourceResponse("text/plain", "utf-8", 404, "Not Found", null, new ByteArrayInputStream(new byte[0]));
             }

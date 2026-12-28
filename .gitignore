@@ -1,5 +1,4 @@
 *.jks
 *.clave
 *.idsig
-apk/
 .env*

@@ -4,7 +4,7 @@ Juego de VR en caricatura 3D donde eres un caimán amigable. Hecho para Meta Que
 
 ## Instalar el APK
 
-**[Descargar Zapila-VR.apk](apk/Zapila-VR.apk?raw=true)** (versión 2.2)
+**[Descargar Zapila-VR.apk](apk/Zapila-VR.apk?raw=true)** (versión 2.3)
 
 En el multijugador, la 2.2 y las más nuevas no se encuentran con la 2.1 ni con las anteriores.
 

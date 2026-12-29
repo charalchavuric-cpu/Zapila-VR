@@ -4,7 +4,7 @@ Juego de VR en caricatura 3D donde eres un caimán amigable. Hecho para Meta Que
 
 ## Instalar el APK
 
-**[Descargar Zapila-VR.apk](apk/Zapila-VR.apk?raw=true)** (versión 1.9)
+**[Descargar Zapila-VR.apk](apk/Zapila-VR.apk?raw=true)** (versión 2.0)
 
 Si ya tenías la 1.1 o una anterior, desinstálala primero: desde la 1.2 se usa otra llave de firma. Se pierde el progreso guardado en la app. Sobre la 1.2 o más nueva se instala directo.
 
@@ -29,6 +29,7 @@ Al empezar, el juego entra solo a un servidor público si hay internet. Para jug
 - `web/`: el juego (`index.html`) y sus letras.
 - `android/`: la app que lo envuelve.
 - `apk/`: la app lista para instalar.
+- `arreglos/`: corrección del multijugador, por si se vuelve a copiar el juego desde claude.ai.
 - `compilar.sh`: vuelve a crear el APK en Ubuntu (dentro están las herramientas que pide). La llave de firma se guarda aparte, en `~/.sapilla`, y nunca debe subirse.
 
 Las letras Lilita One y Barlow Semi Condensed usan la licencia SIL Open Font License 1.1.

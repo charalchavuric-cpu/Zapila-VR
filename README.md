@@ -4,7 +4,7 @@ Juego de VR en caricatura 3D donde eres un caimán amigable. Hecho para Meta Que
 
 ## Instalar el APK
 
-**[Descargar Zapila-VR.apk](apk/Zapila-VR.apk?raw=true)** (versión 1.7)
+**[Descargar Zapila-VR.apk](apk/Zapila-VR.apk?raw=true)** (versión 1.8)
 
 Si ya tenías la 1.1 o una anterior, desinstálala primero: desde la 1.2 se usa otra llave de firma. Se pierde el progreso guardado en la app. Sobre la 1.2 o más nueva se instala directo.
 
@@ -17,6 +17,7 @@ El juego va completo dentro del APK y no necesita internet.
 
 ## Límites
 
+- El multijugador no se conecta en el APK, porque la app bloquea las conexiones externas.
 - En el APK no está la conversación por voz con Claude, que solo funciona dentro de claude.ai.
 - Los ajustes y el progreso guardados en claude.ai no se pasan solos a la app.
 

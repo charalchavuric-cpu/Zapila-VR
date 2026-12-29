@@ -2,6 +2,7 @@
 # Uso, si se vuelve a copiar el juego desde claude.ai: python3 arreglos/multijugador.py web/index.html
 import sys
 p=sys.argv[1];s=open(p,encoding='utf-8',newline='').read()
+if 'netPay=' in s: sys.exit('ya estaba corregido')
 def r(a,b):
     global s
     assert s.count(a)==1,(s.count(a),a[:60]); s=s.replace(a,b)

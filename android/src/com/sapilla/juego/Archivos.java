@@ -2,8 +2,8 @@ package com.sapilla.juego;
 
 /** Rutas del juego y su tipo. Solo se entregan los archivos empaquetados. */
 final class Archivos {
-    /** El juego solo puede usar lo que viene en la app: nada de otros sitios. */
-    static final String CSP = "default-src 'self' 'unsafe-inline' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+    /** Todo viene en la app. Lo único de fuera es el servicio que presenta a los jugadores del multijugador. */
+    static final String CSP = "default-src 'self' 'unsafe-inline' data: blob:; connect-src 'self' wss://0.peerjs.com; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
     /** Convierte "/ruta?x" en el nombre del archivo, o null si no es válida. */
     static String nombre(String ruta) {

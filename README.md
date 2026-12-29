@@ -4,20 +4,23 @@ Juego de VR en caricatura 3D donde eres un caimán amigable. Hecho para Meta Que
 
 ## Instalar el APK
 
-**[Descargar Zapila-VR.apk](apk/Zapila-VR.apk?raw=true)** (versión 1.8)
+**[Descargar Zapila-VR.apk](apk/Zapila-VR.apk?raw=true)** (versión 1.9)
 
 Si ya tenías la 1.1 o una anterior, desinstálala primero: desde la 1.2 se usa otra llave de firma. Se pierde el progreso guardado en la app. Sobre la 1.2 o más nueva se instala directo.
 
-La app no se conecta a otros sitios, no pide acceso a tus archivos, cámara, micrófono ni ubicación, y va firmada. Para comprobar que el archivo es el original, compara su SHA-256 con `apk/Zapila-VR.apk.sha256`.
+La app no abre otros sitios web: solo se conecta a PeerJS (`0.peerjs.com`), a los servidores de red que ayudan a unir jugadores (Google y PeerJS) y a los demás jugadores. No pide acceso a tus archivos, cámara, micrófono ni ubicación, y va firmada. Para comprobar que el archivo es el original, compara su SHA-256 con `apk/Zapila-VR.apk.sha256`.
 
 - **Celular Android (7 o más nuevo):** abre el archivo y permite instalar apps de origen desconocido. Se juega la vista previa táctil.
 - **Meta Quest:** activa el modo desarrollador e instálalo con SideQuest, o con `adb install Zapila-VR.apk`. Está en Biblioteca, Orígenes desconocidos. Toca **Jugar en VR** y, en el navegador del visor, el botón amarillo.
 
-El juego va completo dentro del APK y no necesita internet.
+El juego va completo dentro del APK. Solo el multijugador necesita internet.
+
+## Multijugador
+
+Al empezar, el juego entra solo a un servidor público si hay internet. Para jugar con amigos, todos escriben el mismo código en la computadora del lobby y aprietan ENTER. Caben 20 por servidor. Los jugadores se conectan directo entre ellos, así que otros pueden ver tu dirección IP.
 
 ## Límites
 
-- El multijugador no se conecta en el APK, porque la app bloquea las conexiones externas.
 - En el APK no está la conversación por voz con Claude, que solo funciona dentro de claude.ai.
 - Los ajustes y el progreso guardados en claude.ai no se pasan solos a la app.
 
